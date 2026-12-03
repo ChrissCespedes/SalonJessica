@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Norma’s Style · Salón de maquillaje y peinados</title>
+<meta name="description" content="Norma’s Style: maquillaje y peinados para fiestas, 15 años, novias y más. Mira nuestros trabajos y reserva por WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf7f2;--card:#fff;--ink:#17120f;--muted:#6f655e;--gold:#b8923a;--line:#e8e0d6;--serif:"Fraunces",Georgia,serif;--sans:"DM Sans",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.6}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1100px,92%);margin:auto}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.15}
+h2{font-size:clamp(1.9rem,4.5vw,2.7rem);margin-bottom:.6rem}
+section{padding:4.5rem 0}
+.eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:.8rem}
+.lead{color:var(--muted);max-width:52ch}
+.btn{display:inline-block;padding:.85rem 1.6rem;border-radius:99px;font-weight:700;border:1.5px solid var(--gold);background:var(--gold);color:#17120f;transition:opacity .2s}
+.btn:hover{opacity:.85}
+.btn.ghost{background:transparent;color:inherit;border-color:currentColor}
+header{position:sticky;top:0;z-index:20;background:#17120f;color:#f6efe6;border-bottom:1px solid rgba(184,146,58,.4)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0}
+.nav img{height:46px;border-radius:8px}
+.links{display:flex;gap:1.6rem}
+.links a:hover{color:var(--gold)}
+.hero{background:#17120f;color:#f6efe6;padding:4rem 0 5rem}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center}
+.hero.solo .wrap{grid-template-columns:1fr}
+.hero h1{font-size:clamp(2.6rem,7vw,4.6rem);margin-bottom:1.2rem}
+.hero h1 em{color:var(--gold)}
+.hero .lead{color:#cfc4b8}
+.cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
+.collage{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.collage[data-n="1"]{grid-template-columns:1fr;max-width:340px}
+.collage img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center top;border-radius:18px;border:1px solid rgba(184,146,58,.6)}
+.collage[data-n="3"] img:first-child{grid-row:span 2;aspect-ratio:auto;height:100%}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem;margin-top:2rem}
+.svc div{background:var(--card);border:1px solid var(--line);border-top:2px solid var(--gold);border-radius:14px;padding:1.2rem;font-weight:500}
+.svc span{display:block;color:var(--gold);margin-bottom:.3rem}
+#trabajos{background:var(--card)}
+.chips{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.5rem 0 2rem}
+.chip{padding:.45rem 1.1rem;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;cursor:pointer}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1.4rem}
+.card{background:var(--bg);border-radius:18px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
+.card img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center top}
+.card .in{padding:1.1rem 1.2rem 1.3rem;display:flex;flex-direction:column;gap:.35rem;flex:1}
+.tag{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.card p{color:var(--muted);font-size:.93rem;flex:1}
+.price{font-weight:700;font-size:1.1rem}
+.card a{font-weight:700;color:var(--gold);margin-top:.3rem}
+.empty{color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.4rem;margin-top:2rem}
+.step{border-left:2px solid var(--gold);padding-left:1.2rem}
+.step b{font-family:var(--serif);font-size:2rem;color:var(--gold);font-weight:500}
+.band{background:#17120f;color:#f6efe6;border-radius:28px;padding:3.5rem 2rem;text-align:center}
+.band .btn{margin-top:1.4rem}
+footer{background:#17120f;color:#f6efe6;padding:4rem 0 6rem}
+footer .wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:3rem}
+footer h3{margin-bottom:.8rem}
+footer p{opacity:.75;margin-bottom:1rem}
+.map{display:block;border-radius:16px;overflow:hidden;border:1px solid rgba(184,146,58,.5)}
+.map img{width:100%}
+.soc{display:flex;flex-wrap:wrap;gap:.8rem}
+.soc a{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;border:1.5px solid currentColor;transition:color .2s}
+.soc a:hover{color:var(--gold)}
+.soc svg{width:21px;height:21px}
+.copy{grid-column:1/-1;opacity:.5;font-size:.85rem;border-top:1px solid rgba(255,255,255,.15);padding-top:1.5rem}
+.fab{position:fixed;right:1.1rem;bottom:1.1rem;z-index:30;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#25d366;color:#fff;box-shadow:0 10px 24px -6px rgba(0,0,0,.4)}
+.fab svg{width:28px;height:28px}
+@media(max-width:800px){.links{display:none}.hero .wrap,footer .wrap{grid-template-columns:1fr}.collage{max-width:420px}section{padding:3.2rem 0}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#inicio"><img data-img="logo" alt="Norma’s Style"></a>
+    <nav class="links"><a href="#servicios">Servicios</a><a href="#trabajos">Trabajos</a><a href="#ubicacion">Ubicación</a></nav>
+    <a class="btn wa" href="#">Reservar</a>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="hero" id="hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Salón de maquillaje y peinados</p>
+        <h1>Tu look, <em>hecho arte</em>.</h1>
+        <p class="lead">En Norma’s Style convertimos tu maquillaje y tu peinado en el detalle que hace brillar tu día: fiestas, 15 años, novias y mucho más.</p>
+        <div class="cta"><a class="btn wa" href="#">Reservar por WhatsApp</a><a class="btn ghost" href="#trabajos">Ver trabajos</a></div>
+      </div>
+      <div class="collage" id="collage"></div>
+    </div>
+  </section>
+
+  <section id="servicios">
+    <div class="wrap">
+      <p class="eyebrow">Qué hacemos</p>
+      <h2>Servicios</h2>
+      <div class="svc">
+        <div><span>✦</span>Maquillaje social</div><div><span>✦</span>Maquillaje artístico</div><div><span>✦</span>Peinados</div>
+        <div><span>✦</span>Novias</div><div><span>✦</span>15 años</div><div><span>✦</span>Eventos y fiestas</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="trabajos">
+    <div class="wrap">
+      <p class="eyebrow">Catálogo</p>
+      <h2>Nuestros trabajos</h2>
+      <p class="lead">Mira cómo trabajamos los maquillajes y peinados. ¿Te gustó uno? Consúltalo directo por WhatsApp.</p>
+      <div class="chips" id="chips"></div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">Fácil y rápido</p>
+      <h2>Cómo trabajamos</h2>
+      <div class="steps">
+        <div class="step"><b>01</b><h3>Escríbenos</h3><p class="lead">Cuéntanos qué look buscas y para qué ocasión.</p></div>
+        <div class="step"><b>02</b><h3>Reserva tu hora</h3><p class="lead">Coordinamos día y hora por WhatsApp.</p></div>
+        <div class="step"><b>03</b><h3>Brilla</h3><p class="lead">Llegas, te relajas y sales lista para destacar.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap"><div class="band">
+      <h2>¿Lista para tu cambio de look?</h2>
+      <p>Reserva o consulta precios, sin compromiso.</p>
+      <a class="btn wa" href="#">Escribir por WhatsApp</a>
+    </div></div>
+  </section>
+</main>
+
+<footer id="ubicacion">
+  <div class="wrap">
+    <div>
+      <h3>Dónde estamos</h3>
+      <p>Calle Rosales, Cliza. Toca el mapa para ver cómo llegar.</p>
+      <a class="map" id="mapa" href="#" target="_blank" rel="noopener" aria-label="Abrir la ubicación en Google Maps"><img data-img="mapa" alt="Mapa con la ubicación de Norma’s Style"></a>
+    </div>
+    <div>
+      <h3>Síguenos</h3>
+      <p>Mira más trabajos en nuestras redes.</p>
+      <div class="soc" id="redes"></div>
+    </div>
+    <p class="copy">© <span id="yr"></span> Norma’s Style. Todos los derechos reservados.</p>
+  </div>
+</footer>
+
+<a class="fab wa" href="#" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 3h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H9l-5 4V4a1 1 0 0 1 1-1z"/></svg></a>
+
+<script src="assets.js"></script>
+<script src="shared.js"></script>
+<script>
+document.querySelectorAll(".wa").forEach(a => { a.href = wa("Hola, quiero reservar o consultar por un servicio 💖"); a.target = "_blank"; a.rel = "noopener"; });
+$("#mapa").href = CONFIG.mapa;
+$("#yr").textContent = new Date().getFullYear();
+
+function pintar(items, cat) {
+  const v = items.filter(i => cat === "Todos" || i.categoria === cat);
+  $("#grid").innerHTML = v.length ? v.map(i => `
+    <article class="card">
+      ${i.imagen_url ? `<img src="${esc(i.imagen_url)}" alt="${esc(i.titulo)}" loading="lazy" onerror="this.remove()">` : ""}
+      <div class="in">
+        <span class="tag">${esc(i.categoria)}</span>
+        <h3>${esc(i.titulo)}</h3>
+        <p>${esc(i.descripcion)}</p>
+        ${i.precio != null ? `<span class="price">${bs(i.precio)}</span>` : ""}
+        <a href="${wa("Hola, me interesa “" + i.titulo + "”" + (i.precio != null ? " (" + bs(i.precio) + ")" : "") + ". ¿Me das información?")}" target="_blank" rel="noopener">Consultar este look →</a>
+      </div>
+    </article>`).join("") : '<p class="empty">Pronto subiremos nuevos trabajos.</p>';
+}
+
+(async () => {
+  try {
+    const [items, portada, redes] = await Promise.all([DB.list("trabajos"), DB.list("portada"), DB.list("redes")]);
+    const fotos = portada.filter(p => p.imagen_url).slice(0, 3);
+    $("#collage").dataset.n = fotos.length;
+    $("#collage").innerHTML = fotos.map(p => `<img src="${esc(p.imagen_url)}" alt="Trabajo de Norma’s Style" onerror="this.remove()">`).join("");
+    if (!fotos.length) $("#hero").classList.add("solo");
+    $("#redes").innerHTML = redes.map(r => `<a href="${esc(r.url)}" target="_blank" rel="noopener" aria-label="${esc(r.nombre)}" title="${esc(r.nombre)}">${iconFor(r.nombre)}</a>`).join("");
+    const orden = ["Peinados", "Maquillaje"], cats = ["Todos", ...orden.filter(c => items.some(i => i.categoria === c))];
+    $("#chips").innerHTML = cats.map((c, n) => `<button class="chip${n ? "" : " on"}">${esc(c)}</button>`).join("");
+    $("#chips").onclick = e => {
+      const b = e.target.closest(".chip"); if (!b) return;
+      document.querySelectorAll(".chip").forEach(x => x.classList.toggle("on", x === b));
+      pintar(items, b.textContent);
+    };
+    pintar(items, "Todos");
+  } catch (e) { $("#grid").innerHTML = '<p class="empty">No pudimos cargar los trabajos. Intenta de nuevo en un momento.</p>'; }
+})();
+</script>
+</body>
+</html>

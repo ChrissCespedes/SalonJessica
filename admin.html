@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Panel · Norma’s Style</title>
+<style>
+:root{--bg:#faf7f2;--card:#fff;--ink:#17120f;--muted:#6f655e;--gold:#b8923a;--line:#e8e0d6;--red:#a3362b}
+*{box-sizing:border-box;margin:0}
+body{font-family:system-ui,"DM Sans",sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+[hidden]{display:none!important}
+.wrap{width:min(960px,92%);margin:auto}
+header{background:#17120f;color:#f6efe6;padding:.7rem 0}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+header img{height:42px;border-radius:6px}
+h2{font-size:1.3rem;margin-bottom:1rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.4rem;margin:1.2rem 0}
+label{display:block;font-size:.85rem;font-weight:600;margin:.8rem 0 .25rem}
+input,select,textarea{width:100%;padding:.65rem .8rem;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}
+textarea{min-height:80px;resize:vertical}
+button,.fl{font:inherit;font-weight:600;padding:.6rem 1.1rem;border-radius:99px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;display:inline-block}
+button.main{background:var(--gold);border-color:var(--gold)}
+button.danger{border-color:var(--red);color:var(--red)}
+.row{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+.tabs{display:flex;gap:.5rem;margin-top:1.4rem;flex-wrap:wrap}
+.tabs button.on{background:var(--ink);color:var(--bg)}
+.it{display:flex;align-items:center;gap:.9rem;padding:.7rem 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.it img{width:56px;height:70px;object-fit:cover;border-radius:8px;background:var(--line)}
+.it div{flex:1;min-width:140px}
+.it small{display:block;color:var(--muted)}
+.prev{width:110px;height:140px;object-fit:cover;border-radius:10px;margin-top:.5rem}
+.slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem}
+.slot{border:1px solid var(--line);border-radius:12px;padding:1rem;text-align:center}
+.slot img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;background:var(--line);margin-bottom:.7rem}
+.slot .nofoto{aspect-ratio:3/4;border:1px dashed var(--line);border-radius:10px;display:grid;place-items:center;color:var(--muted);margin-bottom:.7rem}
+.rd{display:grid;grid-template-columns:1fr 2fr auto;gap:.5rem;align-items:center;margin-bottom:.7rem}
+.note{background:#fff7e0;border:1px solid #ead9a6;padding:.7rem 1rem;border-radius:10px;font-size:.88rem;margin-top:1rem}
+#msg{position:fixed;left:50%;bottom:1.2rem;transform:translateX(-50%);padding:.6rem 1.2rem;border-radius:99px;color:#fff;z-index:9}
+#msg.ok{background:#2f6b45}#msg.err{background:var(--red)}#msg:empty{display:none}
+#lg{max-width:380px;margin:12vh auto}
+@media(max-width:600px){.rd{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header><div class="wrap"><img data-img="logo" alt="Norma’s Style"><button id="salir" hidden style="color:#f6efe6;border-color:#f6efe6">Cerrar sesión</button></div></header>
+
+<main class="wrap">
+  <form id="lg" class="card" hidden>
+    <h2>Panel de administración</h2>
+    <label for="em">Correo</label><input id="em" type="email" autocomplete="username" required>
+    <label for="pw">Contraseña</label><input id="pw" type="password" autocomplete="current-password" required>
+    <p id="lgerr" style="color:var(--red);font-size:.88rem;margin-top:.6rem"></p>
+    <div class="row"><button class="main" type="submit">Entrar</button></div>
+  </form>
+
+  <div id="app" hidden>
+    <div class="note" id="demo" hidden>Modo de prueba: los cambios se guardan solo en este navegador. Al conectar Supabase se guardan para todos.</div>
+    <div class="tabs">
+      <button data-tab="t" class="on">Trabajos</button><button data-tab="p">Portada</button><button data-tab="r">Redes sociales</button>
+    </div>
+
+    <section id="t">
+      <form id="f" class="card">
+        <h2 id="ft">Agregar trabajo</h2>
+        <label>Categoría</label>
+        <select name="categoria"><option>Peinados</option><option>Maquillaje</option></select>
+        <label>Nombre</label><input name="titulo" required maxlength="80">
+        <label>Descripción (qué contiene o incluye)</label><textarea name="descripcion"></textarea>
+        <label>Precio (Bs)</label><input name="precio" type="number" min="0" step="0.5" placeholder="Opcional">
+        <label>Foto</label><input id="foto" type="file" accept="image/*">
+        <img id="prev" class="prev" hidden alt="">
+        <div class="row"><button class="main" type="submit">Guardar</button><button type="button" id="cancel" hidden>Cancelar edición</button></div>
+      </form>
+      <div class="card"><h2>Trabajos publicados</h2><div id="lista"></div></div>
+    </section>
+
+    <section id="p" hidden>
+      <div class="card"><h2>Fotos de portada (inicio de la página)</h2><div class="slots" id="slots"></div></div>
+    </section>
+
+    <section id="r" hidden>
+      <div class="card"><h2>Redes sociales</h2><div id="redes"></div>
+        <div class="row"><button type="button" class="main" id="addred">+ Agregar red social</button></div>
+      </div>
+    </section>
+  </div>
+</main>
+<div id="msg"></div>
+
+<script src="assets.js"></script>
+<script src="shared.js"></script>
+<script>
+let T = [], P = [], R = [], edit = null, foto = "";
+const msg = (t, ok = true) => { const m = $("#msg"); m.textContent = t; m.className = ok ? "ok" : "err"; setTimeout(() => m.textContent = "", 3500); };
+const run = async f => { try { await f(); } catch (e) { if (SB && !Auth.ok()) { vista(); return; } msg("Error: " + String(e.message || e).slice(0, 110), false); } };
+
+function vista() {
+  const ok = Auth.ok();
+  $("#lg").hidden = ok; $("#app").hidden = !ok; $("#salir").hidden = !ok; $("#demo").hidden = SB;
+  if (ok) cargar();
+}
+async function cargar() { [T, P, R] = await Promise.all([DB.list("trabajos"), DB.list("portada"), DB.list("redes")]); dibujar(); }
+
+function dibujar() {
+  $("#lista").innerHTML = T.length ? T.map(t => `
+    <div class="it"><img src="${esc(t.imagen_url || "")}" alt="" onerror="this.style.visibility='hidden'">
+      <div><b>${esc(t.titulo)}</b><small>${esc(t.categoria)} · ${bs(t.precio) || "sin precio"}</small></div>
+      <button data-a="ed" data-id="${t.id}">Editar</button><button class="danger" data-a="rm" data-id="${t.id}">Eliminar</button></div>`).join("") : "<p>Aún no hay trabajos.</p>";
+  $("#slots").innerHTML = [1, 2, 3].map(n => { const p = P.find(x => x.posicion === n); return `
+    <div class="slot">${p ? `<img src="${esc(p.imagen_url)}" alt="">` : '<div class="nofoto">Sin foto</div>'}
+      <b>Foto ${n}</b><div class="row" style="justify-content:center">
+      <label class="fl">${p ? "Cambiar" : "Agregar"}<input type="file" accept="image/*" data-slot="${n}" hidden></label>
+      ${p ? `<button class="danger" data-a="qp" data-id="${p.id}">Quitar</button>` : ""}</div></div>`; }).join("");
+  $("#redes").innerHTML = R.map(r => `
+    <div class="rd" data-id="${r.id}"><input value="${esc(r.nombre)}" placeholder="Nombre (Instagram, YouTube…)"><input value="${esc(r.url)}" placeholder="https://…">
+      <div class="row" style="margin:0"><button data-a="sr">Guardar</button><button class="danger" data-a="dr">Eliminar</button></div></div>`).join("");
+}
+
+function limpiar() {
+  edit = null; foto = ""; $("#f").reset(); $("#ft").textContent = "Agregar trabajo"; $("#prev").hidden = true; $("#cancel").hidden = true;
+}
+
+$("#lg").onsubmit = async e => {
+  e.preventDefault(); $("#lgerr").textContent = "";
+  try { await Auth.login($("#em").value, $("#pw").value); $("#pw").value = ""; vista(); }
+  catch (x) { $("#lgerr").textContent = "Correo o contraseña incorrectos."; }
+};
+$("#salir").onclick = () => { Auth.out(); vista(); };
+
+document.querySelector(".tabs").onclick = e => {
+  const b = e.target.closest("[data-tab]"); if (!b) return;
+  document.querySelectorAll(".tabs button").forEach(x => x.classList.toggle("on", x === b));
+  ["t", "p", "r"].forEach(id => $("#" + id).hidden = id !== b.dataset.tab);
+};
+
+$("#foto").onchange = e => run(async () => {
+  if (!e.target.files[0]) return;
+  foto = await DB.upload(e.target.files[0]); $("#prev").src = foto; $("#prev").hidden = false;
+});
+
+$("#f").onsubmit = e => { e.preventDefault(); run(async () => {
+  const f = e.target;
+  const o = {titulo: f.titulo.value.trim(), categoria: f.categoria.value, descripcion: f.descripcion.value.trim(), precio: f.precio.value === "" ? null : Number(f.precio.value), imagen_url: foto};
+  if (edit) o.id = edit;
+  await DB.save("trabajos", o); limpiar(); await cargar(); msg("Guardado ✓");
+}); };
+$("#cancel").onclick = limpiar;
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-a]"); if (!b) return;
+  const id = b.dataset.id, a = b.dataset.a;
+  run(async () => {
+    if (a === "ed") {
+      const t = T.find(x => x.id === id), f = $("#f");
+      edit = id; foto = t.imagen_url || ""; f.categoria.value = t.categoria; f.titulo.value = t.titulo; f.descripcion.value = t.descripcion || ""; f.precio.value = t.precio ?? "";
+      $("#ft").textContent = "Editar trabajo"; $("#cancel").hidden = false; $("#prev").hidden = !foto; $("#prev").src = foto; f.scrollIntoView({behavior: "smooth"});
+    } else if (a === "rm") { if (confirm("¿Eliminar este trabajo?")) { await DB.del("trabajos", id); await cargar(); msg("Eliminado"); } }
+    else if (a === "qp") { await DB.del("portada", id); await cargar(); msg("Foto quitada"); }
+    else if (a === "dr") { if (confirm("¿Eliminar esta red social?")) { await DB.del("redes", b.closest(".rd").dataset.id); await cargar(); msg("Eliminada"); } }
+    else if (a === "sr") {
+      const [n, u] = b.closest(".rd").querySelectorAll("input"), rid = b.closest(".rd").dataset.id;
+      if (!n.value.trim() || !/^https?:\/\//i.test(u.value.trim())) return msg("Escribe el nombre y un enlace que empiece con https://", false);
+      await DB.save("redes", {...(rid ? {id: rid} : {}), nombre: n.value.trim(), url: u.value.trim()}); await cargar(); msg("Guardado ✓");
+    }
+  });
+});
+
+document.addEventListener("change", e => {
+  const n = e.target.dataset.slot; if (!n || !e.target.files[0]) return;
+  run(async () => {
+    const url = await DB.upload(e.target.files[0]), p = P.find(x => x.posicion === +n);
+    await DB.save("portada", {...(p ? {id: p.id} : {}), posicion: +n, imagen_url: url}); await cargar(); msg("Foto actualizada ✓");
+  });
+});
+
+$("#addred").onclick = () => {
+  const d = document.createElement("div"); d.className = "rd";
+  d.innerHTML = '<input placeholder="Nombre (Instagram, YouTube…)"><input placeholder="https://…"><div class="row" style="margin:0"><button data-a="sr">Guardar</button></div>';
+  $("#redes").appendChild(d);
+};
+
+vista();
+</script>
+</body>
+</html>
